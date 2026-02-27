@@ -316,6 +316,159 @@
       white-space: nowrap;
     }
 
+    .wow-section {
+      padding-top: 18px;
+    }
+
+    .command-canvas {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(150deg, #fffdf9, #f4efe6);
+      padding: 1.05rem;
+      box-shadow: 0 24px 40px rgba(25, 35, 45, 0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease;
+    }
+
+    .canvas-inner {
+      border: 1px solid #e3ddcf;
+      border-radius: 16px;
+      background: #fffdf8;
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .canvas-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .canvas-head h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .canvas-sub {
+      font-size: 0.9rem;
+      max-width: 62ch;
+    }
+
+    .canvas-score {
+      border: 1px solid #cedadf;
+      background: #ecf3f5;
+      color: #355660;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.35rem 0.68rem;
+      white-space: nowrap;
+    }
+
+    .canvas-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .graph-shell {
+      border: 1px solid #e7dfd1;
+      border-radius: 14px;
+      background: #fcfaf4;
+      padding: 0.6rem;
+    }
+
+    .graph-shell svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .axis-line {
+      stroke: #d7cfbf;
+      stroke-width: 0.5;
+    }
+
+    .trend-area {
+      fill: url(#trendFill);
+      opacity: 0.42;
+    }
+
+    .trend-line {
+      fill: none;
+      stroke: #456a76;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 5 3;
+      animation: drift 16s linear infinite;
+    }
+
+    .trend-node {
+      fill: #fff;
+      stroke: #446977;
+      stroke-width: 1.05;
+    }
+
+    .phase-label {
+      font-size: 3.2px;
+      fill: #66727d;
+      font-family: "Inter", sans-serif;
+    }
+
+    .controls {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .control {
+      border: 1px solid #e7dfd1;
+      border-radius: 12px;
+      background: #fcfaf4;
+      padding: 0.68rem;
+      display: grid;
+      gap: 0.34rem;
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.87rem;
+      color: #4f5b66;
+      font-weight: 600;
+    }
+
+    .control-value {
+      color: #365a65;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: #4d7582;
+      pointer-events: none;
+    }
+
+    .control input[type="range"]:disabled {
+      opacity: 1;
+      cursor: default;
+    }
+
+    .trajectory {
+      border: 1px dashed #d7cfbf;
+      border-radius: 11px;
+      padding: 0.7rem;
+      color: #4d5864;
+      background: #f8f4eb;
+      font-size: 0.92rem;
+    }
+
     .section-head {
       max-width: 760px;
       margin-bottom: 1.8rem;
@@ -499,6 +652,12 @@
       }
     }
 
+    @keyframes drift {
+      to {
+        stroke-dashoffset: -200;
+      }
+    }
+
     @media (min-width: 760px) {
       .nav-links {
         display: flex;
@@ -521,6 +680,10 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
+      .canvas-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
       .team-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -536,7 +699,7 @@
 
     @media (min-width: 1080px) {
       .team-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
   </style>
@@ -547,6 +710,7 @@
       <a href="#top" class="logo">Ring<span>werk</span></a>
       <ul class="nav-links">
         <li><a href="#about">Uber uns</a></li>
+        <li><a href="#canvas">Canvas</a></li>
         <li><a href="#services">Leistungen</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#why">Warum wir</a></li>
@@ -560,6 +724,7 @@
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
       <ul>
         <li><a href="#about">Uber uns</a></li>
+        <li><a href="#canvas">Canvas</a></li>
         <li><a href="#services">Leistungen</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#why">Warum wir</a></li>
@@ -601,6 +766,75 @@
             <div class="panel-row"><span>Skalierbare Betriebsmodelle</span><span class="badge">Enterprise</span></div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="wow-section" id="canvas">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Ringwerk Signature</span>
+          <h2>Strategy Canvas: vom Potenzial zur belastbaren Umsetzung.</h2>
+        </div>
+        <div class="command-canvas" data-reveal>
+          <div class="canvas-inner">
+            <div class="canvas-head">
+              <div>
+                <h3>Executive Readiness Engine</h3>
+                <p class="canvas-sub">
+                  Simulieren Sie in Echtzeit, wie sich KI, Security und Automatisierung auf Ihre Trajektorie auswirken.
+                </p>
+              </div>
+              <div class="canvas-score" id="canvasScore">Readiness Score: 72 / 100</div>
+            </div>
+
+            <div class="canvas-grid">
+              <div class="graph-shell">
+                <svg viewBox="0 0 100 58" role="img" aria-label="Readiness Trend">
+                  <defs>
+                    <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#7ea1ab" stop-opacity="0.4" />
+                      <stop offset="100%" stop-color="#7ea1ab" stop-opacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <line class="axis-line" x1="6" y1="8" x2="6" y2="48"></line>
+                  <line class="axis-line" x1="6" y1="48" x2="94" y2="48"></line>
+                  <line class="axis-line" x1="6" y1="36" x2="94" y2="36"></line>
+                  <line class="axis-line" x1="6" y1="24" x2="94" y2="24"></line>
+                  <line class="axis-line" x1="6" y1="12" x2="94" y2="12"></line>
+                  <polygon id="trendArea" class="trend-area" points="6,48 6,34 34,30 62,24 90,18 90,48"></polygon>
+                  <polyline id="trendLine" class="trend-line" points="6,34 34,30 62,24 90,18"></polyline>
+                  <circle id="node0" class="trend-node" cx="6" cy="34" r="1.7"></circle>
+                  <circle id="node1" class="trend-node" cx="34" cy="30" r="1.7"></circle>
+                  <circle id="node2" class="trend-node" cx="62" cy="24" r="1.7"></circle>
+                  <circle id="node3" class="trend-node" cx="90" cy="18" r="1.7"></circle>
+                  <text class="phase-label" x="5" y="53">Audit</text>
+                  <text class="phase-label" x="30" y="53">Design</text>
+                  <text class="phase-label" x="58" y="53">Build</text>
+                  <text class="phase-label" x="84" y="53">Scale</text>
+                </svg>
+              </div>
+
+              <div class="controls">
+                <label class="control">
+                  <span class="control-head">AI Reifegrad <span id="aiValue" class="control-value">74</span></span>
+                  <input id="aiRange" type="range" min="35" max="100" value="74" disabled />
+                </label>
+                <label class="control">
+                  <span class="control-head">Security Reifegrad <span id="secValue" class="control-value">78</span></span>
+                  <input id="secRange" type="range" min="35" max="100" value="78" disabled />
+                </label>
+                <label class="control">
+                  <span class="control-head">Automation Reifegrad <span id="autoValue" class="control-value">64</span></span>
+                  <input id="autoRange" type="range" min="35" max="100" value="64" disabled />
+                </label>
+              </div>
+            </div>
+
+            <p class="trajectory" id="trajectoryText">
+              Solide Ausgangslage: Mit fokussierter Security-Haertung und AI-Industrialization ist in 2-3 Quartalen ein signifikanter Reifegrad-Sprung realistisch.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -664,7 +898,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Team</span>
-          <h2>Die Gruender von Ringwerk.</h2>
+          <h2>Das Team von Ringwerk.</h2>
         </div>
         <div class="team-grid">
           <article class="team-card" data-reveal>
@@ -675,7 +909,15 @@
               <p>Fuehrt Ringwerk mit analytischer Schaerfe und verbindet technologische Komplexitaet mit klarer Business-Wirkung.</p>
             </div>
           </article>
-          <article class="team-card" data-reveal style="--delay: 70ms">
+          <article class="team-card" data-reveal style="--delay: 60ms">
+            <img class="team-photo" src="media/elias.png" alt="Portrait von Elias Steiner" loading="lazy" />
+            <div class="team-body">
+              <h3>Elias Steiner</h3>
+              <p class="team-role">Kartenkontrolleur</p>
+              <p>Unterstuetzt Kundenprojekte an der Schnittstelle aus Analyse, Delivery und operativer Umsetzung.</p>
+            </div>
+          </article>
+          <article class="team-card" data-reveal style="--delay: 120ms">
             <img class="team-photo" src="media/jannik.jpg" alt="Portrait von Jannik Nu" loading="lazy" />
             <div class="team-body">
               <h3>Jannik Nu</h3>
@@ -683,7 +925,7 @@
               <p>Verbindet Kundenbedarfe mit passgenauen Loesungen und baut nachhaltige Partnerschaften im DACH-Markt auf.</p>
             </div>
           </article>
-          <article class="team-card" data-reveal style="--delay: 130ms">
+          <article class="team-card" data-reveal style="--delay: 180ms">
             <img class="team-photo" src="media/marius.jpg" alt="Portrait von Marius Biegger" loading="lazy" />
             <div class="team-body">
               <h3>Marius Biegger</h3>
@@ -691,7 +933,7 @@
               <p>Praegt Teamkultur und entwickelt gleichzeitig robuste Security-Architekturen fuer kritische Enterprise-Systeme.</p>
             </div>
           </article>
-          <article class="team-card" data-reveal style="--delay: 190ms">
+          <article class="team-card" data-reveal style="--delay: 240ms">
             <img class="team-photo" src="media/marvin.jpg" alt="Portrait von Marvin Kern" loading="lazy" />
             <div class="team-body">
               <h3>Marvin Kern</h3>
@@ -699,7 +941,7 @@
               <p>Uebersetzt Vision in belastbare Transformations-Roadmaps und steuert strategische Initiativen mit klaren Prioritaeten.</p>
             </div>
           </article>
-          <article class="team-card" data-reveal style="--delay: 250ms">
+          <article class="team-card" data-reveal style="--delay: 300ms">
             <img class="team-photo" src="media/ralf.jpg" alt="Portrait von Ralph Mengele" loading="lazy" />
             <div class="team-body">
               <h3>Ralph Mengele</h3>
@@ -785,6 +1027,91 @@
         hamburger.innerHTML = '<i class="fa-solid fa-bars"></i>';
       });
     });
+
+    const canvasCard = document.querySelector(".command-canvas");
+    const aiRange = document.getElementById("aiRange");
+    const secRange = document.getElementById("secRange");
+    const autoRange = document.getElementById("autoRange");
+    const aiValue = document.getElementById("aiValue");
+    const secValue = document.getElementById("secValue");
+    const autoValue = document.getElementById("autoValue");
+    const scoreNode = document.getElementById("canvasScore");
+    const trendLine = document.getElementById("trendLine");
+    const trendArea = document.getElementById("trendArea");
+    const trajectoryText = document.getElementById("trajectoryText");
+    const nodes = [
+      document.getElementById("node0"),
+      document.getElementById("node1"),
+      document.getElementById("node2"),
+      document.getElementById("node3")
+    ];
+
+    const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+
+    const updateCanvas = (ai, sec, auto) => {
+      aiRange.value = String(ai);
+      secRange.value = String(sec);
+      autoRange.value = String(auto);
+
+      aiValue.textContent = ai;
+      secValue.textContent = sec;
+      autoValue.textContent = auto;
+
+      const score = Math.round(ai * 0.38 + sec * 0.37 + auto * 0.25);
+      scoreNode.textContent = `Readiness Score: ${score} / 100`;
+
+      const y0 = clamp(50 - score * 0.16, 18, 43);
+      const y1 = clamp(52 - ai * 0.28, 14, 44);
+      const y2 = clamp(52 - sec * 0.3, 12, 44);
+      const y3 = clamp(52 - auto * 0.32, 10, 44);
+
+      const points = `6,${y0} 34,${y1} 62,${y2} 90,${y3}`;
+      trendLine.setAttribute("points", points);
+      trendArea.setAttribute("points", `6,48 6,${y0} 34,${y1} 62,${y2} 90,${y3} 90,48`);
+
+      nodes[0].setAttribute("cy", String(y0));
+      nodes[1].setAttribute("cy", String(y1));
+      nodes[2].setAttribute("cy", String(y2));
+      nodes[3].setAttribute("cy", String(y3));
+
+      if (score >= 82) {
+        trajectoryText.textContent = "Exzellente Ausgangslage: Ihr Operating Model ist bereit fuer eine beschleunigte Skalierung mit hohem Return und kontrolliertem Risiko.";
+      } else if (score >= 70) {
+        trajectoryText.textContent = "Solide Ausgangslage: Mit fokussierter Security-Haertung und AI-Industrialization ist in 2-3 Quartalen ein signifikanter Reifegrad-Sprung realistisch.";
+      } else {
+        trajectoryText.textContent = "Klare Potenziale: Ein strukturiertes Transformationsprogramm schafft schnelle Stabilisierung und baut danach skalierbare Wettbewerbsvorteile auf.";
+      }
+    };
+
+    const autoEngineStart = performance.now();
+
+    const animateCanvas = (time) => {
+      const t = (time - autoEngineStart) / 1000;
+
+      const ai = Math.round(72 + Math.sin(t * 0.52) * 9 + Math.sin(t * 0.17 + 0.8) * 4);
+      const sec = Math.round(76 + Math.sin(t * 0.44 + 1.2) * 8 + Math.sin(t * 0.12 + 0.5) * 3);
+      const auto = Math.round(66 + Math.sin(t * 0.6 + 2.3) * 11 + Math.sin(t * 0.21) * 4);
+
+      updateCanvas(clamp(ai, 35, 100), clamp(sec, 35, 100), clamp(auto, 35, 100));
+      requestAnimationFrame(animateCanvas);
+    };
+
+    requestAnimationFrame(animateCanvas);
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      canvasCard.addEventListener("mousemove", (event) => {
+        const rect = canvasCard.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        const tiltX = (0.5 - y) * 4;
+        const tiltY = (x - 0.5) * 5;
+        canvasCard.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      });
+
+      canvasCard.addEventListener("mouseleave", () => {
+        canvasCard.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+      });
+    }
 
     const revealItems = document.querySelectorAll("[data-reveal]");
     const observer = new IntersectionObserver(
