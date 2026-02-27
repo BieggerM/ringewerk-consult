@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
     rel="stylesheet"
   />
   <link
@@ -21,27 +21,23 @@
   />
   <style>
     :root {
-      --bg-0: #060912;
-      --bg-1: #0a1220;
-      --bg-2: #0f1b2d;
-      --surface: rgba(13, 24, 40, 0.72);
-      --surface-strong: rgba(18, 31, 52, 0.9);
-      --text-0: #eef4ff;
-      --text-1: #b8c7df;
-      --line: rgba(141, 180, 230, 0.2);
-      --accent: #18c9ff;
-      --accent-2: #21e6b8;
-      --accent-glow: rgba(24, 201, 255, 0.35);
-      --radius: 16px;
-      --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
-      --container: 1160px;
+      --paper: #f6f2ea;
+      --paper-soft: #fbf8f1;
+      --ink: #1f2329;
+      --ink-soft: #535c68;
+      --line: #ddd6ca;
+      --accent: #3f6a77;
+      --accent-soft: #e5edf0;
+      --card: #f9f6ef;
+      --radius: 18px;
       --header-h: 72px;
+      --container: 1140px;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -49,14 +45,14 @@
     }
 
     body {
-      font-family: "Space Grotesk", sans-serif;
-      color: var(--text-0);
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(1200px 700px at 88% -10%, rgba(33, 230, 184, 0.1), transparent 60%),
-        radial-gradient(1000px 650px at 5% 12%, rgba(24, 201, 255, 0.12), transparent 60%),
-        linear-gradient(145deg, var(--bg-0), var(--bg-1) 50%, var(--bg-2));
-      min-height: 100vh;
+        radial-gradient(1000px 700px at 90% -20%, #eef2f1 0%, transparent 60%),
+        radial-gradient(900px 600px at 0% 100%, #ede8df 0%, transparent 50%),
+        var(--paper);
       line-height: 1.55;
+      min-height: 100vh;
     }
 
     body::before {
@@ -64,11 +60,9 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+      background-image: linear-gradient(rgba(20, 20, 20, 0.016) 1px, transparent 1px);
+      background-size: 100% 28px;
+      opacity: 0.45;
       z-index: 0;
     }
 
@@ -79,68 +73,44 @@
       z-index: 1;
     }
 
-    section {
-      padding: 84px 0;
-      scroll-margin-top: calc(var(--header-h) + 18px);
-    }
-
-    .section-head {
-      max-width: 740px;
-      margin-bottom: 34px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
-
     h1,
     h2,
     h3 {
-      line-height: 1.15;
+      font-family: "Newsreader", serif;
+      font-weight: 600;
       letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #1b1f25;
     }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 4rem);
-      margin-bottom: 18px;
+      font-size: clamp(2.1rem, 6vw, 4.35rem);
+      max-width: 14ch;
+      margin-bottom: 1rem;
     }
 
     h2 {
-      font-size: clamp(1.55rem, 3.5vw, 2.4rem);
-      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      margin-bottom: 0.8rem;
     }
 
     p {
-      color: var(--text-1);
+      color: var(--ink-soft);
+    }
+
+    section {
+      padding: 86px 0;
+      scroll-margin-top: calc(var(--header-h) + 16px);
     }
 
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 30;
       height: var(--header-h);
-      backdrop-filter: blur(10px);
-      background: linear-gradient(
-        180deg,
-        rgba(4, 9, 17, 0.95) 0%,
-        rgba(4, 9, 17, 0.72) 100%
-      );
-      border-bottom: 1px solid rgba(141, 180, 230, 0.14);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(5px);
+      background: rgba(246, 242, 234, 0.84);
     }
 
     .nav-wrap {
@@ -152,12 +122,10 @@
     }
 
     .logo {
-      color: var(--text-0);
       text-decoration: none;
+      color: #161a20;
       font-weight: 700;
       letter-spacing: 0.01em;
-      font-size: 1.02rem;
-      white-space: nowrap;
     }
 
     .logo span {
@@ -165,113 +133,94 @@
     }
 
     .nav-links {
-      display: none;
       list-style: none;
-      gap: 1.4rem;
+      display: none;
+      gap: 1.25rem;
     }
 
     .nav-links a {
-      color: var(--text-1);
       text-decoration: none;
+      color: #4c5562;
       font-size: 0.95rem;
-      transition: color 0.22s ease;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--text-0);
-    }
-
-    .btn,
-    .btn-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      border-radius: 999px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
-      cursor: pointer;
-      border: none;
+      color: #1f252c;
     }
 
     .btn {
-      padding: 0.88rem 1.28rem;
-      color: #04131f;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 12px 28px var(--accent-glow);
+      border: none;
+      border-radius: 999px;
+      padding: 0.82rem 1.2rem;
+      background: #2e5a67;
+      color: #f7f8f9;
+      font-weight: 600;
+      font-family: "Inter", sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 30px rgba(24, 201, 255, 0.45);
+      transform: translateY(-1px);
+      background: #284f5a;
     }
 
-    .btn-link {
-      color: var(--text-1);
-      padding: 0.76rem 1rem;
-      border: 1px solid var(--line);
-      background: rgba(13, 24, 40, 0.45);
+    .btn-soft {
+      background: transparent;
+      color: #2f4f59;
+      border: 1px solid #c8d3d7;
     }
 
-    .btn-link:hover {
-      color: var(--text-0);
-      border-color: rgba(24, 201, 255, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .nav-actions {
-      display: none;
-      gap: 0.7rem;
-      align-items: center;
+    .btn-soft:hover {
+      background: #edf3f4;
     }
 
     .hamburger {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
       border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper-soft);
+      color: #28303a;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(12, 20, 34, 0.7);
-      color: var(--text-0);
       cursor: pointer;
     }
 
     .mobile-nav {
-      position: absolute;
-      top: var(--header-h);
-      left: 0;
-      right: 0;
-      border-bottom: 1px solid var(--line);
-      background: rgba(6, 11, 21, 0.98);
       display: none;
+      border-bottom: 1px solid var(--line);
+      background: rgba(251, 248, 241, 0.98);
     }
 
     .mobile-nav.open {
       display: block;
-      animation: fadeInDown 0.28s ease;
+      animation: navIn 0.22s ease;
     }
 
     .mobile-nav ul {
       list-style: none;
-      padding: 0.9rem 1.1rem 1.1rem;
+      padding: 0.8rem 1.1rem 1rem;
       display: grid;
-      gap: 0.52rem;
+      gap: 0.42rem;
     }
 
     .mobile-nav a {
-      display: block;
-      color: var(--text-1);
       text-decoration: none;
-      padding: 0.72rem 0.55rem;
-      border-radius: 10px;
+      color: #4f5965;
+      display: block;
+      padding: 0.58rem 0.55rem;
+      border-radius: 8px;
     }
 
     .mobile-nav a:hover {
-      background: rgba(24, 201, 255, 0.09);
-      color: var(--text-0);
+      background: #eef2f0;
+      color: #1f252c;
     }
 
     .hero {
@@ -286,239 +235,251 @@
     }
 
     .hero p {
-      max-width: 62ch;
-      font-size: 1.05rem;
-      margin-bottom: 30px;
+      font-size: 1.08rem;
+      max-width: 56ch;
+      margin-bottom: 1.6rem;
     }
 
-    .hero-cta {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.88rem;
+      gap: 0.8rem;
+      margin-bottom: 1.6rem;
     }
 
     .hero-metrics {
-      margin-top: 30px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      max-width: 500px;
+      gap: 0.7rem;
+      max-width: 480px;
     }
 
     .metric {
+      background: rgba(255, 255, 255, 0.44);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 0.82rem 0.9rem;
-      background: linear-gradient(180deg, rgba(14, 28, 44, 0.72), rgba(10, 18, 32, 0.72));
+      border-radius: 12px;
+      padding: 0.75rem 0.8rem;
     }
 
     .metric strong {
       display: block;
-      font-size: 1.15rem;
-      color: var(--text-0);
+      color: #1e242b;
+      font-size: 1.06rem;
     }
 
     .metric span {
-      color: var(--text-1);
       font-size: 0.86rem;
+      color: #5f6975;
     }
 
     .hero-panel {
-      position: relative;
-      border: 1px solid rgba(24, 201, 255, 0.25);
-      border-radius: calc(var(--radius) + 6px);
-      background: linear-gradient(160deg, rgba(18, 35, 56, 0.86), rgba(8, 16, 28, 0.86));
-      box-shadow: var(--shadow);
-      padding: 1.1rem;
-      overflow: hidden;
-    }
-
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      inset: -30%;
-      background: conic-gradient(
-        from 180deg,
-        transparent,
-        rgba(24, 201, 255, 0.1),
-        transparent,
-        rgba(33, 230, 184, 0.12),
-        transparent
-      );
-      animation: spin 11s linear infinite;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(160deg, #fffdf9, #f4efe5);
+      padding: 1rem;
+      box-shadow: 0 18px 36px rgba(30, 40, 50, 0.06);
     }
 
     .panel-inner {
-      position: relative;
-      z-index: 1;
-      border-radius: 14px;
-      border: 1px solid rgba(200, 230, 255, 0.14);
-      background: rgba(8, 15, 26, 0.86);
-      padding: 1rem;
+      border: 1px solid #e3ddd0;
+      border-radius: 16px;
+      background: #fffdf8;
+      padding: 0.6rem;
       display: grid;
-      gap: 0.9rem;
+      gap: 0.6rem;
     }
 
     .panel-row {
+      border: 1px solid #e8e1d4;
+      background: #fcfaf4;
+      border-radius: 11px;
+      padding: 0.72rem 0.78rem;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
-      padding: 0.82rem 0.88rem;
-      border-radius: 12px;
-      border: 1px solid rgba(141, 180, 230, 0.18);
-      background: rgba(14, 27, 43, 0.66);
+      gap: 0.6rem;
+      align-items: center;
     }
 
     .panel-row span:first-child {
-      color: var(--text-1);
-      font-size: 0.88rem;
+      color: #4f5864;
+      font-size: 0.9rem;
     }
 
     .badge {
-      border-radius: 999px;
-      padding: 0.28rem 0.56rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      background: rgba(33, 230, 184, 0.14);
-      color: #8cf6df;
-      border: 1px solid rgba(33, 230, 184, 0.35);
+      color: #36515a;
+      background: #e6eff1;
+      border: 1px solid #cddce0;
+      border-radius: 999px;
+      padding: 0.2rem 0.52rem;
+      white-space: nowrap;
     }
 
-    .card-grid {
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 1.8rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      letter-spacing: 0.11em;
+      color: #456875;
+      font-weight: 600;
+      margin-bottom: 0.82rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: #7f9ba4;
+    }
+
+    .grid-2,
+    .card-grid,
+    .trust-grid,
+    .contact-grid {
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
-      background: linear-gradient(170deg, var(--surface), rgba(10, 18, 32, 0.84));
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.2rem;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(24, 201, 255, 0.42);
-      box-shadow: 0 16px 26px rgba(0, 0, 0, 0.3);
+      padding: 1.1rem;
+      background: var(--card);
     }
 
     .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .icon-wrap {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 0.9rem;
-      color: var(--accent);
-      border: 1px solid rgba(24, 201, 255, 0.35);
-      background: rgba(16, 38, 62, 0.6);
-    }
-
-    .about-layout {
-      display: grid;
-      gap: 18px;
+      font-size: 1.32rem;
+      margin-bottom: 0.45rem;
     }
 
     .about-note {
-      border-left: 3px solid var(--accent);
-      padding-left: 0.9rem;
-      color: #d3e5ff;
+      border-left: 2px solid #97aeb5;
+      padding-left: 0.82rem;
+      margin-top: 0.88rem;
+      color: #495563;
       font-weight: 500;
-      margin-top: 0.95rem;
     }
 
-    .team-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 0.25rem;
+    .icon-wrap {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #cad6d9;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #3d6773;
+      background: #f0f5f6;
+      margin-bottom: 0.75rem;
+    }
+
+    .team-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .team-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #faf7f0;
+      overflow: hidden;
+    }
+
+    .team-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      filter: saturate(0.8) contrast(0.94);
+      border-bottom: 1px solid var(--line);
+      background: #f1ede5;
+    }
+
+    .team-body {
+      padding: 0.95rem;
+    }
+
+    .team-body h3 {
+      font-size: 1.18rem;
+      margin-bottom: 0.22rem;
     }
 
     .team-role {
-      color: var(--accent-2);
-      font-weight: 600;
+      color: #486672;
       font-size: 0.9rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .trust-list {
-      display: grid;
-      gap: 12px;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+      font-family: "Inter", sans-serif;
     }
 
     .trust-item {
-      padding: 1rem;
-      border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--surface-strong);
+      border-radius: 12px;
+      background: #f9f5ec;
+      padding: 0.9rem;
       display: flex;
-      gap: 0.74rem;
+      gap: 0.7rem;
       align-items: flex-start;
     }
 
     .trust-item i {
-      color: var(--accent);
-      margin-top: 0.2rem;
-    }
-
-    .contact-wrap {
-      display: grid;
-      gap: 18px;
-      align-items: stretch;
+      color: #456977;
+      margin-top: 0.16rem;
     }
 
     .contact-box {
-      border-radius: var(--radius);
       border: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(14, 28, 44, 0.86), rgba(8, 16, 28, 0.9));
-      padding: 1.2rem;
+      border-radius: var(--radius);
+      background: #fbf8f2;
+      padding: 1.08rem;
     }
 
     .contact-form {
       display: grid;
-      gap: 0.82rem;
+      gap: 0.72rem;
     }
 
     .contact-form input,
     .contact-form textarea {
       width: 100%;
-      border-radius: 12px;
-      border: 1px solid rgba(141, 180, 230, 0.25);
-      background: rgba(6, 12, 22, 0.72);
-      color: var(--text-0);
+      border: 1px solid #d8d0c2;
+      border-radius: 11px;
+      background: #fffdfa;
+      color: #222830;
       font: inherit;
-      padding: 0.82rem 0.85rem;
+      padding: 0.78rem 0.82rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .contact-form input:focus,
     .contact-form textarea:focus {
-      border-color: rgba(24, 201, 255, 0.6);
-      box-shadow: 0 0 0 4px rgba(24, 201, 255, 0.14);
+      border-color: #8aa7b0;
+      box-shadow: 0 0 0 3px rgba(138, 167, 176, 0.18);
     }
 
     .contact-form textarea {
-      min-height: 130px;
       resize: vertical;
+      min-height: 130px;
     }
 
     footer {
-      padding: 34px 0 48px;
-      color: #9eb2cf;
-      border-top: 1px solid rgba(141, 180, 230, 0.14);
+      padding: 30px 0 44px;
+      color: #68727e;
+      border-top: 1px solid var(--line);
       font-size: 0.9rem;
     }
 
     [data-reveal] {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      transform: translateY(16px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
       transition-delay: var(--delay, 0ms);
     }
 
@@ -527,13 +488,7 @@
       transform: translateY(0);
     }
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    @keyframes fadeInDown {
+    @keyframes navIn {
       from {
         opacity: 0;
         transform: translateY(-8px);
@@ -549,38 +504,38 @@
         display: flex;
       }
 
-      .nav-actions {
-        display: flex;
-      }
-
       .hamburger,
       .mobile-nav {
         display: none !important;
       }
 
       .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.12fr 0.88fr;
       }
 
-      .about-layout {
-        grid-template-columns: 1.15fr 0.85fr;
+      .grid-2 {
+        grid-template-columns: 1.1fr 0.9fr;
       }
 
       .card-grid.services {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .card-grid.team {
+      .team-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .contact-wrap {
-        grid-template-columns: 0.9fr 1.1fr;
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-grid {
+        grid-template-columns: 0.92fr 1.08fr;
       }
     }
 
-    @media (min-width: 1040px) {
-      .card-grid.team {
+    @media (min-width: 1080px) {
+      .team-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
@@ -590,7 +545,6 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a href="#top" class="logo">Ring<span>werk</span></a>
-
       <ul class="nav-links">
         <li><a href="#about">Uber uns</a></li>
         <li><a href="#services">Leistungen</a></li>
@@ -598,16 +552,11 @@
         <li><a href="#why">Warum wir</a></li>
         <li><a href="#contact">Kontakt</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <a class="btn" href="#contact">Beratung anfragen</a>
-      </div>
-
+      <a class="btn" href="#contact">Beratung anfragen</a>
       <button class="hamburger" id="hamburger" aria-label="Menu offnen" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>
-
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
       <ul>
         <li><a href="#about">Uber uns</a></li>
@@ -623,49 +572,33 @@
     <section class="hero">
       <div class="container hero-grid">
         <div data-reveal>
-          <span class="eyebrow">KI · Sicherheit · Automatisierung</span>
-          <h1>
-            Strategische Technologieberatung fur Unternehmen mit hohem Anspruch.
-          </h1>
+          <span class="eyebrow">KI · Security · Automation</span>
+          <h1>Digitale Transformation, ruhig gedacht und praezise umgesetzt.</h1>
           <p>
-            Ringwerk begleitet mittelstandische und grosse Unternehmen in der DACH-Region bei der
-            sicheren Einfuhrung von KI, der Hartung kritischer Systeme und der messbaren Automatisierung zentraler
-            Prozesse.
+            Ringwerk begleitet mittelstaendische und grosse Unternehmen in der DACH-Region bei der sicheren Einfuehrung
+            von KI, der Staerkung kritischer Sicherheitsstrukturen und der intelligenten Automatisierung zentraler Prozesse.
           </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn">Beratung anfragen <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#services" class="btn-link">Leistungen ansehen</a>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Beratung anfragen <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-soft" href="#services">Leistungen ansehen</a>
           </div>
           <div class="hero-metrics">
             <div class="metric">
-              <strong>5 Grunder</strong>
-              <span>Senior Consultants aus Industrieprojekten</span>
+              <strong>5 Gruender</strong>
+              <span>Alumni des Audi dualen Studienprogramms</span>
             </div>
             <div class="metric">
-              <strong>DACH-Fokus</strong>
-              <span>B2B Delivery fur regulierte Markte</span>
+              <strong>DACH B2B Fokus</strong>
+              <span>Von Mid-Size bis Enterprise</span>
             </div>
           </div>
         </div>
-
         <aside class="hero-panel" data-reveal style="--delay: 120ms">
           <div class="panel-inner">
-            <div class="panel-row">
-              <span>Strategie & Priorisierung</span>
-              <span class="badge">Board-ready</span>
-            </div>
-            <div class="panel-row">
-              <span>Technische Umsetzung</span>
-              <span class="badge">Hands-on</span>
-            </div>
-            <div class="panel-row">
-              <span>Security by Design</span>
-              <span class="badge">Enterprise-grade</span>
-            </div>
-            <div class="panel-row">
-              <span>Automatisierter Betrieb</span>
-              <span class="badge">Skalierbar</span>
-            </div>
+            <div class="panel-row"><span>Strategie und Priorisierung</span><span class="badge">Board-ready</span></div>
+            <div class="panel-row"><span>Hands-on Implementierung</span><span class="badge">Delivery</span></div>
+            <div class="panel-row"><span>Security by Design</span><span class="badge">Resilient</span></div>
+            <div class="panel-row"><span>Skalierbare Betriebsmodelle</span><span class="badge">Enterprise</span></div>
           </div>
         </aside>
       </div>
@@ -675,27 +608,27 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Uber uns</span>
-          <h2>Aus technischer Exzellenz gewachsen, fur unternehmerische Wirkung gebaut.</h2>
+          <h2>Technische Tiefe mit Beratungsqualitaet auf Tier-1 Niveau.</h2>
         </div>
-        <div class="about-layout">
+        <div class="grid-2">
           <article class="card" data-reveal>
             <p>
-              Gegrundet von Benedikte Schwering, Marius Biegger, Jannik Nu, Marvin Kern und Ralph Mengele vereint
-              Ringwerk tiefes Engineering-Verstandnis mit strategischem Beratungsanspruch.
+              Ringwerk wurde von Benedikte Schwering, Marius Biegger, Jannik Nu, Marvin Kern und Ralph Mengele
+              gegruendet. Gemeinsam verbinden wir Engineering-Verstaendnis, Branchenpraxis und strategische Klarheit.
             </p>
             <p style="margin-top: 0.8rem;">
-              Unser gemeinsamer Hintergrund als Alumni des dualen Studienprogramms von Audi pragt unseren Ansatz:
-              prazise, umsetzungsnah und auf langfristige Stabilitat ausgerichtet.
+              Der gemeinsame Hintergrund als Audi Alumni im dualen Studienmodell praegt unseren Ansatz: strukturiert,
+              belastbar und immer an realer Umsetzung orientiert.
             </p>
             <p class="about-note">
-              Wir sprechen Management und Technik auf Augenhohe - und liefern Losungen, die in der Praxis tragen.
+              Wir sprechen Management und Technik auf Augenhoehe - und liefern Ergebnisse, die messbar bleiben.
             </p>
           </article>
-          <article class="card" data-reveal style="--delay: 120ms;">
-            <h3 style="margin-bottom: 0.6rem;">Unser Beratungsansatz</h3>
-            <p>1. Klare Zielbilder und belastbare Business Cases</p>
-            <p>2. Sicherheits- und Governance-Rahmen von Anfang an</p>
-            <p>3. Schnelle Umsetzung mit messbarer Ergebnisverantwortung</p>
+          <article class="card" data-reveal style="--delay: 100ms">
+            <h3>Unser Vorgehen</h3>
+            <p>1. Priorisierung nach Wirkung, Risiko und Realisierbarkeit</p>
+            <p>2. Governance und Security von Anfang an mitgedacht</p>
+            <p>3. Schnelle Delivery mit klaren KPIs und Ownership</p>
           </article>
         </div>
       </div>
@@ -705,32 +638,23 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Leistungen</span>
-          <h2>Drei Kernfelder fur resilienten, digitalen Vorsprung.</h2>
+          <h2>Drei Kernfelder fuer nachhaltigen digitalen Vorsprung.</h2>
         </div>
         <div class="card-grid services">
           <article class="card" data-reveal>
             <div class="icon-wrap"><i class="fa-solid fa-brain"></i></div>
             <h3>AI Solutions</h3>
-            <p>
-              Von KI-Strategie und Use-Case-Portfolio bis zur produktiven Implementierung:
-              Wir schaffen skalierbare KI-Losungen mit klarem Geschaftsnutzen.
-            </p>
+            <p>Von KI-Strategie und Use-Case Portfolio bis zur produktiven Integration in Kernprozesse.</p>
           </article>
-          <article class="card" data-reveal style="--delay: 100ms;">
+          <article class="card" data-reveal style="--delay: 70ms">
             <div class="icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
             <h3>Cybersecurity</h3>
-            <p>
-              Wir starken Ihre Sicherheitsarchitektur, reduzieren operative Risiken
-              und integrieren Security als festen Bestandteil Ihrer Wertschopfung.
-            </p>
+            <p>Ganzheitliche Sicherheitsarchitektur fuer resiliente Systeme, Compliance und Betriebsstabilitaet.</p>
           </article>
-          <article class="card" data-reveal style="--delay: 180ms;">
+          <article class="card" data-reveal style="--delay: 130ms">
             <div class="icon-wrap"><i class="fa-solid fa-gears"></i></div>
             <h3>Automation</h3>
-            <p>
-              Wir automatisieren kritische Prozesse end-to-end - fur mehr Geschwindigkeit,
-              konsistente Qualitat und signifikante Entlastung Ihrer Teams.
-            </p>
+            <p>End-to-end Automatisierung mit klarer Wirkung auf Effizienz, Qualitaet und Durchlaufzeit.</p>
           </article>
         </div>
       </div>
@@ -740,33 +664,48 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Team</span>
-          <h2>Funf Grunder, ein gemeinsamer Qualitatsanspruch.</h2>
+          <h2>Die Gruender von Ringwerk.</h2>
         </div>
-        <div class="card-grid team">
-          <article class="card team-card" data-reveal>
-            <h3>Benedikte Schwering</h3>
-            <p class="team-role">Partner - AI Strategy</p>
-            <p>KI-Potenziale in belastbare Roadmaps und operative Umsetzung uberfuhren.</p>
+        <div class="team-grid">
+          <article class="team-card" data-reveal>
+            <img class="team-photo" src="media/bene.png" alt="Portrait von Benedikte Schwering" loading="lazy" />
+            <div class="team-body">
+              <h3>Benedikte Schwering</h3>
+              <p class="team-role">Chief Executive Officer (CEO)</p>
+              <p>Fuehrt Ringwerk mit analytischer Schaerfe und verbindet technologische Komplexitaet mit klarer Business-Wirkung.</p>
+            </div>
           </article>
-          <article class="card team-card" data-reveal style="--delay: 80ms;">
-            <h3>Marius Biegger</h3>
-            <p class="team-role">Partner - Security Architecture</p>
-            <p>Sicherheitsarchitekturen fur komplexe Enterprise-Landschaften gestalten.</p>
+          <article class="team-card" data-reveal style="--delay: 70ms">
+            <img class="team-photo" src="media/jannik.jpg" alt="Portrait von Jannik Nu" loading="lazy" />
+            <div class="team-body">
+              <h3>Jannik Nu</h3>
+              <p class="team-role">Leitung Vertrieb</p>
+              <p>Verbindet Kundenbedarfe mit passgenauen Loesungen und baut nachhaltige Partnerschaften im DACH-Markt auf.</p>
+            </div>
           </article>
-          <article class="card team-card" data-reveal style="--delay: 140ms;">
-            <h3>Jannik Nu</h3>
-            <p class="team-role">Partner - Automation Engineering</p>
-            <p>Prozessketten mit Fokus auf Skalierbarkeit und Betriebssicherheit automatisieren.</p>
+          <article class="team-card" data-reveal style="--delay: 130ms">
+            <img class="team-photo" src="media/marius.jpg" alt="Portrait von Marius Biegger" loading="lazy" />
+            <div class="team-body">
+              <h3>Marius Biegger</h3>
+              <p class="team-role">Head of Vibes, Security Engineering & Vorstand</p>
+              <p>Praegt Teamkultur und entwickelt gleichzeitig robuste Security-Architekturen fuer kritische Enterprise-Systeme.</p>
+            </div>
           </article>
-          <article class="card team-card" data-reveal style="--delay: 200ms;">
-            <h3>Marvin Kern</h3>
-            <p class="team-role">Partner - Delivery Excellence</p>
-            <p>Komplexe Transformationsvorhaben klar steuern und wirksam implementieren.</p>
+          <article class="team-card" data-reveal style="--delay: 190ms">
+            <img class="team-photo" src="media/marvin.jpg" alt="Portrait von Marvin Kern" loading="lazy" />
+            <div class="team-body">
+              <h3>Marvin Kern</h3>
+              <p class="team-role">Head of Strategy</p>
+              <p>Uebersetzt Vision in belastbare Transformations-Roadmaps und steuert strategische Initiativen mit klaren Prioritaeten.</p>
+            </div>
           </article>
-          <article class="card team-card" data-reveal style="--delay: 260ms;">
-            <h3>Ralph Mengele</h3>
-            <p class="team-role">Partner - Enterprise Advisory</p>
-            <p>Management-Entscheidungen durch technische und wirtschaftliche Perspektive verbinden.</p>
+          <article class="team-card" data-reveal style="--delay: 250ms">
+            <img class="team-photo" src="media/ralf.jpg" alt="Portrait von Ralph Mengele" loading="lazy" />
+            <div class="team-body">
+              <h3>Ralph Mengele</h3>
+              <p class="team-role">AI Expert</p>
+              <p>Bringt tiefes KI-Fachwissen in produktionsreife Loesungen, von Modellstrategie bis zur verantwortungsvollen Skalierung.</p>
+            </div>
           </article>
         </div>
       </div>
@@ -776,56 +715,46 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Warum wir</span>
-          <h2>Vertrauen entsteht, wenn Strategie und Umsetzung zusammenpassen.</h2>
+          <h2>Vertrauen entsteht durch Klarheit in Strategie und Umsetzung.</h2>
         </div>
-        <div class="trust-list">
+        <div class="trust-grid">
           <div class="trust-item" data-reveal>
             <i class="fa-solid fa-building-shield"></i>
-            <p><strong>Enterprise-DNA:</strong> Erfahrung aus anspruchsvollen Industrie- und Konzernumfeldern.</p>
+            <p><strong>Enterprise Hintergrund:</strong> Erfahrung aus komplexen Industrie und Konzernprojekten.</p>
           </div>
-          <div class="trust-item" data-reveal style="--delay: 80ms;">
+          <div class="trust-item" data-reveal style="--delay: 70ms">
             <i class="fa-solid fa-handshake-angle"></i>
-            <p><strong>Hands-on Delivery:</strong> Wir beraten nicht nur - wir liefern mit Ihrem Team.</p>
+            <p><strong>Hands-on Delivery:</strong> Wir beraten nicht nur, wir setzen gemeinsam mit Teams um.</p>
           </div>
-          <div class="trust-item" data-reveal style="--delay: 140ms;">
+          <div class="trust-item" data-reveal style="--delay: 130ms">
             <i class="fa-solid fa-earth-europe"></i>
-            <p><strong>DACH-Fokus:</strong> Marktverstandnis, Regulierung und kultureller Fit fur B2B-Entscheider.</p>
+            <p><strong>DACH Fokus:</strong> Marktkenntnis, Regulatorik und kultureller Fit fuer B2B Entscheider.</p>
           </div>
-          <div class="trust-item" data-reveal style="--delay: 200ms;">
+          <div class="trust-item" data-reveal style="--delay: 190ms">
             <i class="fa-solid fa-chart-line"></i>
-            <p><strong>Messbare Wirkung:</strong> Klare KPIs, strukturierte Governance und belastbare Ergebnisse.</p>
+            <p><strong>Messbare Wirkung:</strong> Klar definierte KPIs und nachhaltige Ergebnisverantwortung.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section id="contact">
-      <div class="container contact-wrap">
+      <div class="container contact-grid">
         <div class="contact-box" data-reveal>
           <span class="eyebrow">Kontakt</span>
-          <h2>Starten wir Ihr nachstes Transformationsprojekt.</h2>
+          <h2>Starten wir Ihr naechstes Transformationsprojekt.</h2>
           <p style="margin-top: 0.7rem;">
-            Teilen Sie uns kurz Ihr Vorhaben mit. Wir melden uns zeitnah mit einer ersten Einschatzung und einem
-            Vorschlag fur das weitere Vorgehen.
+            Senden Sie uns eine kurze Beschreibung Ihres Vorhabens. Wir melden uns zeitnah mit einer ersten
+            Einschaetzung und einem konkreten Vorschlag fuer die naechsten Schritte.
           </p>
-          <p style="margin-top: 1.15rem;">
-            Oder direkt per E-Mail:
-            <a href="mailto:kontakt@firmenname.de" style="color: var(--accent); text-decoration: none;">
-              kontakt@firmenname.de
-            </a>
+          <p style="margin-top: 1rem;">
+            Direkt erreichbar unter
+            <a href="mailto:kontakt@ringwerk.de" style="color: #3f6a77; text-decoration: none; font-weight: 600;">kontakt@ringwerk.de</a>
           </p>
         </div>
-
-        <form
-          class="contact-box contact-form"
-          data-reveal
-          style="--delay: 120ms;"
-          action="mailto:kontakt@firmenname.de"
-          method="post"
-          enctype="text/plain"
-        >
+        <form class="contact-box contact-form" data-reveal style="--delay: 110ms" action="mailto:kontakt@ringwerk.de" method="post" enctype="text/plain">
           <input type="text" name="name" placeholder="Ihr Name" required />
-          <input type="email" name="email" placeholder="Ihre geschaftliche E-Mail" required />
+          <input type="email" name="email" placeholder="Ihre geschaeftliche E-Mail" required />
           <input type="text" name="company" placeholder="Unternehmen" />
           <textarea name="message" placeholder="Worum geht es in Ihrem Projekt?" required></textarea>
           <button class="btn" type="submit">Beratung anfragen</button>
@@ -835,25 +764,21 @@
   </main>
 
   <footer>
-    <div class="container">
-      &copy; <span id="year"></span> Ringwerk. Alle Rechte vorbehalten.
-    </div>
+    <div class="container">&copy; <span id="year"></span> Ringwerk. Alle Rechte vorbehalten.</div>
   </footer>
 
   <script>
     const hamburger = document.getElementById("hamburger");
     const mobileNav = document.getElementById("mobileNav");
-    const mobileLinks = mobileNav.querySelectorAll("a");
+    const links = mobileNav.querySelectorAll("a");
 
     hamburger.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("open");
-      hamburger.setAttribute("aria-expanded", String(isOpen));
-      hamburger.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
+      const open = mobileNav.classList.toggle("open");
+      hamburger.setAttribute("aria-expanded", String(open));
+      hamburger.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
     });
 
-    mobileLinks.forEach((link) => {
+    links.forEach((link) => {
       link.addEventListener("click", () => {
         mobileNav.classList.remove("open");
         hamburger.setAttribute("aria-expanded", "false");
@@ -861,7 +786,7 @@
       });
     });
 
-    const revealElements = document.querySelectorAll("[data-reveal]");
+    const revealItems = document.querySelectorAll("[data-reveal]");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -874,7 +799,7 @@
       { threshold: 0.14 }
     );
 
-    revealElements.forEach((element) => observer.observe(element));
+    revealItems.forEach((item) => observer.observe(item));
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
